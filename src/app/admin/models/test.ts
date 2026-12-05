@@ -3,6 +3,7 @@ export interface CreateTestRequest {
   description: string;
   subTestType: string; // e.g., "READING"
   totalTimeLimitMinutes: number;
+  free: boolean; // open to applicants who have never bought a package
 }
 
 export interface TestResponse {
@@ -15,6 +16,7 @@ export interface TestResponse {
     subTestType: string;
     totalTimeLimitMinutes: number;
     published: boolean;
+    free: boolean;
     createdByName: string;
     createdAt: string;
   };

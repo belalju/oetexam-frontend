@@ -3,6 +3,7 @@ import { environment } from '../../../environments/environment';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Pageable } from '../models/test';
 import { Observable } from 'rxjs';
+import { UserProfile } from '../models/profile';
 
 @Injectable({
   providedIn: 'root',
@@ -11,6 +12,10 @@ export class TestService {
   private API_URL = environment.API_URL;
 
   constructor(private http: HttpClient) {}
+
+  getMyProfile() {
+    return this.http.get<{ data: UserProfile }>(`${this.API_URL}/users/me`);
+  }
 
   testById(id: number) {
     return this.http.get(`${this.API_URL}/tests/${id}/preview`);

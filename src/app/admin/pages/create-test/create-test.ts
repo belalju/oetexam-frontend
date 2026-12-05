@@ -54,7 +54,7 @@ export class CreateTest implements OnInit{
   questions: Question[] = [];
 
   selectedGroupId = signal<number | null>(null);
-  questionsByGroup: { [key: number]: any[] } = {};
+  questionsByGroup: { [key: number]: any[] | undefined } = {};
   editingQuestionId = signal<number | null>(null);
   questionEditData: any = {};
 
@@ -114,7 +114,8 @@ export class CreateTest implements OnInit{
         Validators.max(180),           // max 3 hours
         Validators.pattern('^[0-9]+$') // only numbers
       ]],
-      description: ['', []]
+      description: ['', []],
+      free: [false]
     });
   }
 
@@ -165,7 +166,8 @@ export class CreateTest implements OnInit{
             title: data.title || '',
             subTestType: data.subTestType || 'READING',
             totalTimeLimitMinutes: data.totalTimeLimitMinutes || 60,
-            description: data.description || ''
+            description: data.description || '',
+            free: !!data.free
           });
 
         }
@@ -843,7 +845,7 @@ export class CreateTest implements OnInit{
 
   getTotalQuestions(): number {
     return Object.values(this.questionsByGroup)
-      .reduce((sum, questions) => sum + questions.length, 0);
+      .reduce((sum, questions) => sum + (questions?.length ?? 0), 0);
   }
 
 

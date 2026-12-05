@@ -3,6 +3,18 @@
     <div>
         <h1 class="text-2xl font-bold text-gray-900">Test Catalog</h1>
         <p class="text-sm text-gray-500 mt-1">Choose a practice test to begin</p>
+        @if (hasActivePackage()) {
+            <div class="flex flex-wrap items-center gap-2 mt-3">
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-blue-50 text-blue-700 ring-1 ring-blue-100">
+                    {{ plan()?.name ?? 'Active' }} plan
+                </span>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full"
+                      [ngClass]="includedModule() === 'LISTENING' ? 'bg-teal-50 text-teal-600 ring-1 ring-teal-100' : 'bg-slate-100 text-slate-600 ring-1 ring-slate-200'">
+                    {{ coverageLabel() }}
+                </span>
+                <span class="text-xs text-gray-400">Access until {{ profile()?.packageExpirationDate | date: 'mediumDate' }}</span>
+            </div>
+        }
     </div>
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
         <div class="relative">
@@ -33,21 +45,77 @@
     <button
         type="button"
         (click)="setTypeFilter('READING')"
-        class="px-4 py-1.5 text-sm rounded-md transition"
+        class="inline-flex items-center gap-1.5 px-4 py-1.5 text-sm rounded-md transition"
         [ngClass]="typeFilter() === 'READING' ? 'font-semibold bg-white text-gray-800 shadow-sm border border-gray-200' : 'font-medium text-gray-500 hover:bg-white hover:text-gray-700'"
     >
         Reading
+        @if (lockedModule() === 'READING') {
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>
+            <span class="text-[10px] font-semibold uppercase tracking-wide text-amber-700 bg-amber-50 ring-1 ring-amber-200 px-1.5 py-0.5 rounded">Not in plan</span>
+        }
     </button>
     <button
         type="button"
         (click)="setTypeFilter('LISTENING')"
-        class="px-4 py-1.5 text-sm rounded-md transition"
+        class="inline-flex items-center gap-1.5 px-4 py-1.5 text-sm rounded-md transition"
         [ngClass]="typeFilter() === 'LISTENING' ? 'font-semibold bg-white text-gray-800 shadow-sm border border-gray-200' : 'font-medium text-gray-500 hover:bg-white hover:text-gray-700'"
     >
         Listening
+        @if (lockedModule() === 'LISTENING') {
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>
+            <span class="text-[10px] font-semibold uppercase tracking-wide text-amber-700 bg-amber-50 ring-1 ring-amber-200 px-1.5 py-0.5 rounded">Not in plan</span>
+        }
     </button>
 </div>
 
+@if (lockedModule() && typeFilter() === 'ALL') {
+<div class="flex flex-col gap-3 mb-6 p-4 rounded-xl bg-amber-50 ring-1 ring-amber-200 sm:flex-row sm:items-center sm:justify-between">
+    <p class="text-sm text-amber-800">
+        Showing {{ moduleName(includedModule()) }} tests only. {{ moduleName(lockedModule()) }} is not included in your {{ plan()?.name ?? 'current' }} plan.
+    </p>
+    <button type="button" (click)="setTypeFilter(lockedModule()!)" class="text-sm font-semibold text-amber-900 underline underline-offset-2 whitespace-nowrap">
+        How to unlock {{ moduleName(lockedModule()) }}
+    </button>
+</div>
+}
+
+@if (showingLockedModule()) {
+<!-- Locked module: the plan covers only the other module -->
+<div class="relative mb-8 overflow-hidden rounded-3xl border border-amber-100 bg-white shadow-sm">
+    <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-amber-100/60 blur-3xl"></div>
+    <div class="relative p-8 md:p-12 max-w-2xl">
+        <span class="inline-flex items-center gap-2 px-3 py-1 text-xs font-semibold tracking-wide text-amber-700 uppercase rounded-full bg-amber-50 ring-1 ring-amber-200">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>
+            {{ moduleName(lockedModule()) }} locked
+        </span>
+        <h2 class="mt-5 text-2xl font-extrabold tracking-tight text-slate-900 md:text-3xl">
+            {{ moduleName(lockedModule()) }} isn't included in your {{ plan()?.name ?? 'current' }} plan
+        </h2>
+        <p class="mt-3 text-base text-slate-500">
+            Your plan covers {{ moduleName(includedModule()) }} tests only. Silver and Gold include both Reading and Listening practice tests with assessment scores.
+        </p>
+        <div class="flex flex-wrap items-center gap-4 mt-8">
+            <a routerLink="/" fragment="pricing"
+               class="inline-flex items-center gap-2 px-6 py-3 text-sm font-bold text-white transition rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 shadow-lg shadow-blue-600/30 hover:-translate-y-0.5">
+                View Packages
+            </a>
+            <button type="button" (click)="setTypeFilter(includedModule()!)" class="text-sm font-semibold text-slate-600 hover:text-slate-900">
+                Back to {{ moduleName(includedModule()) }} tests
+            </button>
+        </div>
+    </div>
+</div>
+} @else {
+@if (showingFreeTests() && !hasActivePackage()) {
+<div class="flex flex-col gap-3 mb-6 p-4 rounded-xl bg-emerald-50 ring-1 ring-emerald-200 sm:flex-row sm:items-center sm:justify-between">
+    <p class="text-sm text-emerald-800">
+        You're trying our free practice tests. Buy a package to unlock the full Reading and Listening catalog with assessment scores.
+    </p>
+    <a routerLink="/" fragment="pricing" class="text-sm font-semibold text-emerald-900 underline underline-offset-2 whitespace-nowrap">
+        View Packages
+    </a>
+</div>
+}
 <!-- Test Catalog Cards -->
 <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 mb-8">
     @for(item of filteredTests(); track item.id){
@@ -65,12 +133,17 @@
                             </svg>
                         }
                     </div>
-                    <span
-                        class="text-xs font-semibold px-3 py-1 rounded-full"
-                        [ngClass]="item.subTestType === 'LISTENING' ? 'bg-teal-50 text-teal-500' : 'bg-blue-50 text-blue-500'"
-                    >
-                        {{ item.subTestType }}
-                    </span>
+                    <div class="flex flex-wrap justify-end gap-2">
+                        @if (item.free) {
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200">FREE</span>
+                        }
+                        <span
+                            class="text-xs font-semibold px-3 py-1 rounded-full"
+                            [ngClass]="item.subTestType === 'LISTENING' ? 'bg-teal-50 text-teal-500' : 'bg-blue-50 text-blue-500'"
+                        >
+                            {{ item.subTestType }}
+                        </span>
+                    </div>
                 </div>
                 <h2 class="text-base font-bold text-gray-900">{{ item.title }}</h2>
                 <p class="text-xs text-gray-400 mt-1">Parts A, B &amp; C · 42 questions · 60 min</p>
@@ -81,7 +154,7 @@
             </div>
         </div>
     } @empty {
-        @if (loaded() && tests().length === 0 && !searchTerm().trim() && typeFilter() === 'ALL') {
+        @if (loaded() && tests().length === 0 && !searchTerm().trim() && typeFilter() === 'ALL' && !hasActivePackage()) {
             <div class="relative md:col-span-2 xl:col-span-3 overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-[0_20px_60px_-20px_rgba(37,99,235,0.35)]">
                 <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-blue-100/70 blur-3xl"></div>
                 <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-amber-100/70 blur-3xl"></div>
@@ -145,7 +218,9 @@
     }
 </div>
 
-@if (hasMore()) {
+}
+
+@if (hasMore() && !showingLockedModule()) {
 <div class="flex flex-col items-center gap-2 mb-8">
     <button type="button" (click)="loadMore()" [disabled]="loadingMore()"
             class="px-8 py-3 text-sm font-bold text-blue-600 transition bg-white border-2 border-blue-600 rounded-xl hover:bg-blue-600 hover:text-white disabled:opacity-60 disabled:cursor-not-allowed">

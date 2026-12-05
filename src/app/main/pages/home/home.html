@@ -397,57 +397,94 @@
       Choose the OET Listening & Reading Package that best fits you!
     </h2>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3 gap-6 items-center">
-      <!-- <div class=""></div> -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-center">
       <div class="bg-slate-100 rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col h-full">
-        <h3 class="text-blue-500 text-xl font-bold text-left mb-2">Bronze</h3>
+        <h3 class="text-blue-500 text-xl font-bold text-left mb-2">Basic-1</h3>
         <div class="text-left mb-4">
-          <span class="text-slate-400 line-through text-sm">{{ cur.format(29.99) }} {{ cur.code() }}</span>
-          <div class="text-3xl font-bold text-[#0f225b]">{{ cur.format(24.99) }} <span class="text-sm font-normal">{{ cur.code() }}</span></div>
-          <span class="text-[10px] font-bold text-blue-500 uppercase tracking-wider">17% Discount Applied</span>
+          <span class="text-slate-400 line-through text-sm">{{ cur.format(19.99) }} {{ cur.code() }}</span>
+          <div class="text-3xl font-bold text-[#0f225b]">{{ cur.format(14.99) }} <span class="text-sm font-normal">{{ cur.code() }}</span></div>
+          <span class="text-[10px] font-bold text-blue-500 uppercase tracking-wider">25% Discount Applied</span>
         </div>
         <p class="text-slate-500 text-xs text-left mb-4">
-          Boost your Reading & Listening scores with practice sets that come with assessment scores.
+          Focus on OET Reading with a dedicated set of timed practice tests.
         </p>
         <ul class="text-left space-y-2 mb-8 flex-grow">
           <li class="flex items-start gap-2">
             <span class="mt-0.5 flex-shrink-0 w-4 h-4 rounded-full bg-blue-500/10 text-blue-500 flex items-center justify-center text-[9px]">&#10003;</span>
-            <span class="text-slate-700 text-xs">15 test sets per module</span>
+            <span class="text-slate-700 text-xs">20 Reading tests only</span>
           </li>
           <li class="flex items-start gap-2">
             <span class="mt-0.5 flex-shrink-0 w-4 h-4 rounded-full bg-blue-500/10 text-blue-500 flex items-center justify-center text-[9px]">&#10003;</span>
             <span class="text-slate-700 text-xs">30 days of access</span>
           </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-0.5 flex-shrink-0 w-4 h-4 rounded-full bg-blue-500/10 text-blue-500 flex items-center justify-center text-[9px]">&#10003;</span>
+            <span class="text-slate-700 text-xs">Only {{ cur.format(0.75) }} per test</span>
+          </li>
         </ul>
-        @if (auth.purchasedPackageId() === 'bronze') {
+        @if (auth.purchasedPackageId() === 'basic-1') {
           <button routerLink="/student/home" class="w-full bg-green-600 text-white py-3 rounded-lg font-bold hover:bg-green-700 transition">&#10003; Purchased</button>
         } @else {
-          <button routerLink="/checkout/bronze" [disabled]="!!auth.purchasedPackageId()" class="w-full bg-blue-500 text-white py-3 rounded-lg font-bold hover:bg-blue-600 transition disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-blue-500">Start Now</button>
+          <button routerLink="/checkout/basic-1" [disabled]="!!auth.purchasedPackageId()" class="w-full bg-blue-500 text-white py-3 rounded-lg font-bold hover:bg-blue-600 transition disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-blue-500">Start Now</button>
         }
-        
       </div>
 
-      <div class="bg-slate-100 rounded-2xl p-6 shadow-xl border-2 border-purple-400 flex flex-col h-full relative transform lg:scale-105 z-10">
+      <div class="bg-slate-100 rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col h-full">
+        <h3 class="text-sky-500 text-xl font-bold text-left mb-2">Basic-2</h3>
+        <div class="text-left mb-4">
+          <span class="text-slate-400 line-through text-sm">{{ cur.format(19.99) }} {{ cur.code() }}</span>
+          <div class="text-3xl font-bold text-[#0f225b]">{{ cur.format(14.99) }} <span class="text-sm font-normal">{{ cur.code() }}</span></div>
+          <span class="text-[10px] font-bold text-sky-500 uppercase tracking-wider">25% Discount Applied</span>
+        </div>
+        <p class="text-slate-500 text-xs text-left mb-4">
+          Focus on OET Listening with a dedicated set of timed practice tests.
+        </p>
+        <ul class="text-left space-y-2 mb-8 flex-grow">
+          <li class="flex items-start gap-2">
+            <span class="mt-0.5 flex-shrink-0 w-4 h-4 rounded-full bg-sky-500/10 text-sky-500 flex items-center justify-center text-[9px]">&#10003;</span>
+            <span class="text-slate-700 text-xs">20 Listening tests only</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-0.5 flex-shrink-0 w-4 h-4 rounded-full bg-sky-500/10 text-sky-500 flex items-center justify-center text-[9px]">&#10003;</span>
+            <span class="text-slate-700 text-xs">30 days of access</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-0.5 flex-shrink-0 w-4 h-4 rounded-full bg-sky-500/10 text-sky-500 flex items-center justify-center text-[9px]">&#10003;</span>
+            <span class="text-slate-700 text-xs">Only {{ cur.format(0.75) }} per test</span>
+          </li>
+        </ul>
+        @if (auth.purchasedPackageId() === 'basic-2') {
+          <button routerLink="/student/home" class="w-full bg-green-600 text-white py-3 rounded-lg font-bold hover:bg-green-700 transition">&#10003; Purchased</button>
+        } @else {
+          <button routerLink="/checkout/basic-2" [disabled]="!!auth.purchasedPackageId()" class="w-full bg-sky-500 text-white py-3 rounded-lg font-bold hover:bg-sky-600 transition disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-sky-500">Start Now</button>
+        }
+      </div>
+
+      <div class="bg-slate-100 rounded-2xl p-6 shadow-xl border-2 border-purple-400 relative transform lg:scale-105 z-10 flex flex-col h-full">
         <div class="absolute -top-4 left-0 right-0 mx-auto w-max bg-purple-400 text-white text-[10px] font-bold px-4 py-1 rounded-full uppercase">
           Most Popular
         </div>
         <h3 class="text-purple-400 text-xl font-bold text-left mb-2">Silver</h3>
         <div class="text-left mb-4">
-          <span class="text-slate-400 line-through text-sm">{{ cur.format(49.99) }} {{ cur.code() }}</span>
-          <div class="text-3xl font-bold text-[#0f225b]">{{ cur.format(39.99) }} <span class="text-sm font-normal">{{ cur.code() }}</span></div>
-          <span class="text-[10px] font-bold text-purple-400 uppercase tracking-wider">20% Discount Applied</span>
+          <span class="text-slate-400 line-through text-sm">{{ cur.format(29.99) }} {{ cur.code() }}</span>
+          <div class="text-3xl font-bold text-[#0f225b]">{{ cur.format(19.99) }} <span class="text-sm font-normal">{{ cur.code() }}</span></div>
+          <span class="text-[10px] font-bold text-purple-400 uppercase tracking-wider">33% Discount Applied</span>
         </div>
         <p class="text-slate-500 text-xs text-left mb-4">
-          Our most popular package, with 10 more test sets and extra time to work through them.
+          Our most popular package, covering both Reading and Listening with extra time to practise.
         </p>
         <ul class="text-left space-y-2 mb-8 flex-grow">
           <li class="flex items-start gap-2">
             <span class="mt-0.5 flex-shrink-0 w-4 h-4 rounded-full bg-purple-400/10 text-purple-400 flex items-center justify-center text-[9px]">&#10003;</span>
-            <span class="text-slate-700 text-xs">25 test sets per module</span>
+            <span class="text-slate-700 text-xs">15 Reading + Listening tests</span>
           </li>
           <li class="flex items-start gap-2">
             <span class="mt-0.5 flex-shrink-0 w-4 h-4 rounded-full bg-purple-400/10 text-purple-400 flex items-center justify-center text-[9px]">&#10003;</span>
             <span class="text-slate-700 text-xs">45 days of access</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-0.5 flex-shrink-0 w-4 h-4 rounded-full bg-purple-400/10 text-purple-400 flex items-center justify-center text-[9px]">&#10003;</span>
+            <span class="text-slate-700 text-xs">Only {{ cur.format(0.67) }} per test</span>
           </li>
         </ul>
         @if (auth.purchasedPackageId() === 'silver') {
@@ -455,37 +492,38 @@
         } @else {
           <button routerLink="/checkout/silver" [disabled]="!!auth.purchasedPackageId()" class="w-full bg-purple-400 text-white py-3 rounded-lg font-bold hover:bg-purple-500 transition disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-purple-400">Start Now</button>
         }
-        
       </div>
 
       <div class="bg-slate-100 rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col h-full">
-        <h3 class="text-orange-300 text-xl font-bold text-left mb-2">Gold</h3>
+        <h3 class="text-orange-400 text-xl font-bold text-left mb-2">Gold</h3>
         <div class="text-left mb-4">
-          <span class="text-slate-400 line-through text-sm">{{ cur.format(69.99) }} {{ cur.code() }}</span>
-          <div class="text-3xl font-bold text-[#0f225b]">{{ cur.format(54.99) }} <span class="text-sm font-normal">{{ cur.code() }}</span></div>
-          <span class="text-[10px] font-bold text-orange-300 uppercase tracking-wider">21% Discount Applied</span>
+          <span class="text-slate-400 line-through text-sm">{{ cur.format(49.99) }} {{ cur.code() }}</span>
+          <div class="text-3xl font-bold text-[#0f225b]">{{ cur.format(29.99) }} <span class="text-sm font-normal">{{ cur.code() }}</span></div>
+          <span class="text-[10px] font-bold text-orange-400 uppercase tracking-wider">40% Discount Applied</span>
         </div>
         <p class="text-slate-500 text-xs text-left mb-4">
-          A premium package with our full test bank and the longest access window.
+          Our best value: the most Reading and Listening tests and the longest access window.
         </p>
         <ul class="text-left space-y-2 mb-8 flex-grow">
           <li class="flex items-start gap-2">
-            <span class="mt-0.5 flex-shrink-0 w-4 h-4 rounded-full bg-orange-300/10 text-orange-300 flex items-center justify-center text-[9px]">&#10003;</span>
-            <span class="text-slate-700 text-xs">35 test sets per module</span>
+            <span class="mt-0.5 flex-shrink-0 w-4 h-4 rounded-full bg-orange-400/10 text-orange-400 flex items-center justify-center text-[9px]">&#10003;</span>
+            <span class="text-slate-700 text-xs">25 Reading + Listening tests</span>
           </li>
           <li class="flex items-start gap-2">
-            <span class="mt-0.5 flex-shrink-0 w-4 h-4 rounded-full bg-orange-300/10 text-orange-300 flex items-center justify-center text-[9px]">&#10003;</span>
+            <span class="mt-0.5 flex-shrink-0 w-4 h-4 rounded-full bg-orange-400/10 text-orange-400 flex items-center justify-center text-[9px]">&#10003;</span>
             <span class="text-slate-700 text-xs">60 days of access</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-0.5 flex-shrink-0 w-4 h-4 rounded-full bg-orange-400/10 text-orange-400 flex items-center justify-center text-[9px]">&#10003;</span>
+            <span class="text-slate-700 text-xs">Only {{ cur.format(0.60) }} per test</span>
           </li>
         </ul>
         @if (auth.purchasedPackageId() === 'gold') {
           <button routerLink="/student/home" class="w-full bg-green-600 text-white py-3 rounded-lg font-bold hover:bg-green-700 transition">&#10003; Purchased</button>
         } @else {
-          <button class="w-full bg-orange-300 text-white py-3 rounded-lg font-bold hover:bg-orange-400 transition">Coming Soon</button>
+          <button routerLink="/checkout/gold" [disabled]="!!auth.purchasedPackageId()" class="w-full bg-orange-400 text-white py-3 rounded-lg font-bold hover:bg-orange-500 transition disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-orange-400">Start Now</button>
         }
-        
       </div>
-      <div class=""></div>
 
     </div>
   </div>

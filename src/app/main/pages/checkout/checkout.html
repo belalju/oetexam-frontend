@@ -155,7 +155,7 @@
           <ul class="space-y-2">
             <li class="flex items-start gap-2">
               <span class="mt-0.5 flex-shrink-0 w-4 h-4 rounded-full bg-blue-500/10 text-blue-500 flex items-center justify-center text-[9px]">&#10003;</span>
-              <span class="text-xs text-slate-700">{{ pkg.testSetsPerModule }} test sets per module</span>
+              <span class="text-xs text-slate-700">{{ pkg.testSets }}</span>
             </li>
             <li class="flex items-start gap-2">
               <span class="mt-0.5 flex-shrink-0 w-4 h-4 rounded-full bg-blue-500/10 text-blue-500 flex items-center justify-center text-[9px]">&#10003;</span>
@@ -163,7 +163,7 @@
             </li>
             <li class="flex items-start gap-2">
               <span class="mt-0.5 flex-shrink-0 w-4 h-4 rounded-full bg-blue-500/10 text-blue-500 flex items-center justify-center text-[9px]">&#10003;</span>
-              <span class="text-xs text-slate-700">OET Reading & Listening practice with scores</span>
+              <span class="text-xs text-slate-700">{{ cur.format(pkg.costPerTest) }} per test</span>
             </li>
           </ul>
         </div>

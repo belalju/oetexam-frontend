@@ -139,6 +139,9 @@
                       class="text-xs px-3 py-1 rounded-full font-medium">
                   {{ getStatusBadge(item.published).label }}
                 </span>
+                @if (item.free) {
+                  <span class="ml-1 text-xs px-3 py-1 rounded-full font-medium bg-emerald-100 text-emerald-700">Free</span>
+                }
               </td>
 
               <td class="py-4 px-6 text-slate-600">42</td>          <!-- Replace with real data later -->

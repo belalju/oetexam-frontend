@@ -4,13 +4,24 @@ import { Router, RouterLink } from '@angular/router';
 import { debounceTime, distinctUntilChanged, Subject } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
+import { findPackage, PackageModules } from '../../../main/models/package';
+import { UserProfile } from '../../models/profile';
 
 type TestTypeFilter = 'ALL' | 'READING' | 'LISTENING';
+type Module = 'READING' | 'LISTENING';
+
+const MODULE_NAMES: Record<Module, string> = { READING: 'Reading', LISTENING: 'Listening' };
+const COVERAGE_LABELS: Record<PackageModules, string> = {
+  READING: 'Reading tests only',
+  LISTENING: 'Listening tests only',
+  BOTH: 'Reading + Listening tests',
+};
 
 interface StudentTest {
   id: number;
   title: string;
   subTestType: string;
+  free: boolean; // listed only to applicants who have never bought a package
 }
 
 @Component({
@@ -48,6 +59,39 @@ export class StudentHome implements OnInit {
     });
   });
   hasMore = computed(() => this.currentPage() + 1 < this.totalPages());
+  showingFreeTests = computed(() => this.tests().some(test => test.free));
+
+  // The backend already lists only the tests the package unlocks; these drive the plan labels.
+  profile = signal<UserProfile | null>(null);
+  hasActivePackage = computed(() => {
+    const expires = this.profile()?.packageExpirationDate;
+    return !!expires && new Date(expires) > new Date();
+  });
+  plan = computed(() => (this.hasActivePackage() ? findPackage(this.profile()?.packageCode ?? null) : undefined));
+  // Snapshots taken before modules existed are null; those packages covered both modules.
+  modules = computed<PackageModules | null>(() =>
+    this.hasActivePackage() ? (this.profile()?.packageModules ?? 'BOTH') : null,
+  );
+  /** The module the active plan does not include, or null when it covers both (or there is no plan). */
+  lockedModule = computed<Module | null>(() => {
+    const modules = this.modules();
+    if (modules === 'READING') return 'LISTENING';
+    if (modules === 'LISTENING') return 'READING';
+    return null;
+  });
+  includedModule = computed<Module | null>(() => {
+    const modules = this.modules();
+    return modules === 'READING' || modules === 'LISTENING' ? modules : null;
+  });
+  showingLockedModule = computed(() => this.typeFilter() === this.lockedModule());
+  coverageLabel = computed(() => {
+    const modules = this.modules();
+    return modules ? COVERAGE_LABELS[modules] : '';
+  });
+
+  moduleName(module: Module | null): string {
+    return module ? MODULE_NAMES[module] : '';
+  }
 
   private search$ = new Subject<string>();
 
@@ -62,6 +106,10 @@ export class StudentHome implements OnInit {
 
   ngOnInit() {
     this.loadTests();
+    this.testService.getMyProfile().subscribe({
+      next: (response) => this.profile.set(response.data),
+      error: (err) => console.error(err),
+    });
   }
 
   private reload() {
@@ -108,6 +156,8 @@ export class StudentHome implements OnInit {
   setTypeFilter(type: TestTypeFilter) {
     if (type === this.typeFilter()) return;
     this.typeFilter.set(type);
+    // The plan does not include this module, so there is nothing to fetch; the template shows an upgrade prompt.
+    if (type === this.lockedModule()) return;
     this.reload();
   }
 
