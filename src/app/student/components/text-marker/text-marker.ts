@@ -15,7 +15,6 @@ import { addMark, Mark, removeMark } from './mark-ranges';
 const HIGHLIGHT_NAME = 'test-marker';
 const DRAG_THRESHOLD_PX = 4;
 
-/** Marks of one view. `textLength` reveals whether the content was edited since they were made. */
 interface ViewMarks {
   textLength: number;
   marks: Mark[];
@@ -28,15 +27,7 @@ interface Popup extends Mark {
   erase: boolean;
 }
 
-/**
- * Lets a candidate select text inside `target` and mark it in yellow.
- *
- * Marks are painted with the CSS Custom Highlight API, so the DOM Angular renders is never
- * modified. They are stored as text offsets per `view`, and repainted when a view is rendered
- * again. They are kept in localStorage until `clear()` is called. Content whose text changes over time must carry `data-no-mark`, or offsets would shift.
- *
- * Must be placed inside the element that goes full screen, otherwise the button is not visible.
- */
+
 @Component({
   selector: 'app-text-marker',
   template: `
@@ -60,11 +51,8 @@ interface Popup extends Mark {
   styleUrl: './text-marker.css',
 })
 export class TextMarker implements OnInit, OnDestroy {
-  /** Element whose text can be marked. */
   readonly target = input.required<HTMLElement>();
-  /** Identifies the content currently shown in `target`; each view keeps its own marks. */
   readonly view = input.required<string>();
-  /** localStorage key for the marks, or null while the content is still loading. */
   readonly storageKey = input.required<string | null>();
 
   protected readonly popup = signal<Popup | null>(null);
@@ -84,7 +72,6 @@ export class TextMarker implements OnInit, OnDestroy {
       this.view();
       this.storageKey();
       this.popup.set(null);
-      // The new view's text only exists once Angular has rendered it.
       afterNextRender({ read: () => this.paint() }, { injector: this.injector });
     });
   }
@@ -102,7 +89,7 @@ export class TextMarker implements OnInit, OnDestroy {
       signal,
       capture: true,
     });
-    // Covers keyboard selection and touch selection handles.
+
     doc.addEventListener('selectionchange', () => this.scheduleSelectionCheck(), { signal });
     doc.addEventListener('scroll', () => this.popup.set(null), { signal, capture: true });
     doc.addEventListener('scrollend', () => this.scheduleSelectionCheck(), {
@@ -130,7 +117,6 @@ export class TextMarker implements OnInit, OnDestroy {
     this.paint();
   }
 
-  /** Removes every mark, including the saved ones. */
   clear() {
     this.marksByView = {};
     this.popup.set(null);
@@ -140,7 +126,7 @@ export class TextMarker implements OnInit, OnDestroy {
     try {
       localStorage.removeItem(key);
     } catch {
-      // Storage is blocked, so nothing was saved.
+      
     }
   }
 
@@ -181,7 +167,6 @@ export class TextMarker implements OnInit, OnDestroy {
     CSS.highlights.set(HIGHLIGHT_NAME, new Highlight(...ranges));
   }
 
-  // ===================== SELECTION =====================
 
   private onPointerDown(event: PointerEvent) {
     if ((event.target as Element).closest?.('app-text-marker')) return;
@@ -209,7 +194,6 @@ export class TextMarker implements OnInit, OnDestroy {
     );
   }
 
-  /** Dragging across an answer option selects its text; it must not also choose that answer. */
   private ignoreClickAfterSelecting(event: MouseEvent) {
     const el = event.target as Node;
     const selection = this.document.getSelection();
@@ -276,7 +260,6 @@ export class TextMarker implements OnInit, OnDestroy {
     this.popup.set({ ...mark, x, y: above ? last.top : last.bottom, above, erase });
   }
 
-  // ===================== TEXT OFFSETS =====================
 
   private textNodes(): Text[] {
     const walker = this.document.createTreeWalker(
@@ -298,7 +281,6 @@ export class TextMarker implements OnInit, OnDestroy {
     return nodes.reduce((total, node) => total + node.length, 0);
   }
 
-  /** Offsets of the range's text within `nodes`, without surrounding whitespace. */
   private toOffsets(range: Range, nodes: Text[]): Mark | null {
     let position = 0;
     let start = -1;
