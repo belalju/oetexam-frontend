@@ -2,3 +2,9 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Text marked by a candidate during a test (see TextMarker) */
+::highlight(test-marker) {
+  background-color: #ffc629;
+  color: #1f2937;
+}

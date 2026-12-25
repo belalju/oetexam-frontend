@@ -32,7 +32,7 @@
     <span>Candidate: <span class="font-bold uppercase">{{user.firstName}} {{user.lastName}}</span></span>
   </div>
 
-  <main class="flex-grow overflow-hidden p-4 md:p-4 lg:p-6">
+  <main #markable class="flex-grow overflow-hidden p-4 md:p-4 lg:p-6">
     @if(currentStep === '1'){
     <div #section01 class="max-w-7xl mx-auto h-full bg-white border border-gray-300 rounded shadow-sm flex overflow-hidden">
       
@@ -182,14 +182,17 @@
                             <label class="block text-sm font-bold text-gray-600 px-2 py-2 min-w-[24px]">
                               {{ opt.optionLabel }}
                             </label>
-                            <button
-                              class="text-left px-3 border py-2 text-sm w-full rounded-lg transition-colors"
+                            <div role="button" tabindex="0"
+                              class="text-left px-3 border py-2 text-sm w-full rounded-lg transition-colors cursor-pointer select-text"
                               [class.border-blue-400]="isSelected(q.id, opt.optionLabel)"
                               [class.bg-blue-50]="isSelected(q.id, opt.optionLabel)"
                               [class.border-slate-200]="!isSelected(q.id, opt.optionLabel)"
+                              [attr.aria-pressed]="isSelected(q.id, opt.optionLabel)"
+                              (keydown.enter)="selectAnswer(q.id, opt.optionLabel)"
+                              (keydown.space)="$event.preventDefault(); selectAnswer(q.id, opt.optionLabel)"
                               (click)="selectAnswer(q.id, opt.optionLabel)">
                               {{ opt.optionText }}
-                            </button>
+                            </div>
                           </div>
                         }
                       </div>
@@ -301,7 +304,7 @@
                       (loadedmetadata)="loadMetadata()"
                     ></audio>
 
-                    <div class="player-card">
+                    <div class="player-card" data-no-mark>
 
                       <!-- Waveform cover -->
                       <div class="cover">
@@ -669,14 +672,17 @@
                         @if(opt.optionText){  
                         <div class="flex gap-2 w-full mb-2">
                           <label class="block text-sm font-bold text-gray-600 px-2 py-2 min-w-[24px]">{{ opt.optionLabel }}</label>
-                          <button
-                            class="text-left px-3 border py-2 text-sm w-full rounded-lg transition-colors"
+                          <div role="button" tabindex="0"
+                            class="text-left px-3 border py-2 text-sm w-full rounded-lg transition-colors cursor-pointer select-text"
                             [class.border-blue-400]="isSelected(q.id, opt.optionLabel)"
                             [class.bg-blue-50]="isSelected(q.id, opt.optionLabel)"
                             [class.border-slate-200]="!isSelected(q.id, opt.optionLabel)"
+                            [attr.aria-pressed]="isSelected(q.id, opt.optionLabel)"
+                            (keydown.enter)="selectAnswer(q.id, opt.optionLabel, opt.id)"
+                            (keydown.space)="$event.preventDefault(); selectAnswer(q.id, opt.optionLabel, opt.id)"
                             (click)="selectAnswer(q.id, opt.optionLabel, opt.id)">
                             {{ opt.optionText }}
-                          </button>
+                          </div>
                         </div>
                         }
                       }
@@ -689,6 +695,8 @@
           </ng-template>
 
   </main>
+
+  <app-text-marker [target]="markable" [view]="currentStep" [storageKey]="marksStorageKey()" />
 
   <footer class="bg-[#0073AA] p-3 flex justify-between gap-4 shrink-0 shadow-[0_-2px_10px_rgba(0,0,0,0.1)]">
     <div class="flex items-center gap-4">

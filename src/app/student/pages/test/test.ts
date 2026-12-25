@@ -5,17 +5,19 @@ import { CommonModule } from '@angular/common';
 import { toast } from 'ngx-sonner';
 import { SafeUrl } from '@angular/platform-browser';
 import { Auth } from '../../../auth/services/auth';
+import { TextMarker } from '../../components/text-marker/text-marker';
 
 
 
 @Component({
   selector: 'app-test',
-  imports: [CommonModule],
+  imports: [CommonModule, TextMarker],
   templateUrl: './test.html',
   styleUrl: './test.css',
 })
 export class Test implements AfterViewInit, OnDestroy { 
   @ViewChild('testUI') testElement!: ElementRef;
+  @ViewChild(TextMarker) textMarker?: TextMarker;
   currentStep: '1' | '2' | '3' | '4' = '1';
   user: any;
   activeQuestion: number = 1;
@@ -30,6 +32,9 @@ export class Test implements AfterViewInit, OnDestroy {
   testId: number | null = null;
   testData = signal<any | null>(null);
   attemptData = signal<any | null>(null);
+  marksStorageKey = computed(() =>
+    this.testData() ? `test-marks:${this.user?.email}:${this.testId}` : null
+  );
 
   @Input({ required: true }) filename!: string;
   @Input() allowReplay = false; // set false for real exam mode
@@ -436,6 +441,7 @@ export class Test implements AfterViewInit, OnDestroy {
       next: (response:any) => {
         toast.success('Test submitted successfully!');
         sessionStorage.removeItem('currentAttemptId');
+        this.textMarker?.clear();
         // this.router.navigate(['/student/my-history']);
         this.router.navigate(['/results'], {
           state: { 

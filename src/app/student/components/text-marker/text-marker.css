@@ -1,0 +1,40 @@
+.marker-btn {
+  position: fixed;
+  z-index: 50;
+  width: 40px;
+  height: 40px;
+  transform: translate(-50%, 8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  background: #0f2a3d;
+  color: #ffffff;
+  font-size: 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.marker-btn:hover {
+  background: #004a70;
+}
+
+/* Arrow pointing at the selected text */
+.marker-btn::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  border: 7px solid transparent;
+  border-top-width: 0;
+  border-bottom-color: #0f2a3d;
+}
+
+.marker-btn.above {
+  transform: translate(-50%, calc(-100% - 8px));
+}
+
+.marker-btn.above::before {
+  bottom: auto;
+  top: 100%;
+  border-top: 7px solid #0f2a3d;
+  border-bottom-width: 0;
+}
